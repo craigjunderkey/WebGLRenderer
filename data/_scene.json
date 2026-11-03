@@ -1,0 +1,103 @@
+{
+    "environment":
+    {
+        "lights":
+        [
+            {
+                "position": [0.0, 0.75, 0.5],
+                "ambient": [0.35, 0.35, 0.35],
+                "diffuse": [1.0, 1.0, 1.0],
+                "specular": [1.0, 1.0, 1.0]
+            }
+        ],
+        "skybox":
+        [
+            "data/skybox/right.jpg",
+            "data/skybox/left.jpg",
+            "data/skybox/top.jpg",
+            "data/skybox/bottom.jpg",
+            "data/skybox/front.jpg",
+            "data/skybox/back.jpg"
+        ]
+    },
+    "materials":
+    {
+        "light":
+        {
+            "isUnlit": true,
+            "color": [1.0, 1.0, 1.0],
+            "ambient": [1.0, 1.0, 1.0],
+            "diffuse": [1.0, 1.0, 1.0],
+            "specular": [0.9, 0.9, 0.9],
+            "shininess": 50
+        },
+        "red":
+        {
+            "color": [1.0, 0.0, 0.0]
+        },
+        "mirror":
+        {
+            "reflectivity": 1.0
+        },
+        "coulter": { "texture": "RichardCoulter" },
+        "fantl": { "texture": "JeremyFantl" },
+        "papenhausen": { "texture": "VaughnPapenhausen" },
+        "pincock": { "texture": "ChrisPincock" },
+        "laurent": { "texture": "RobertLaurent" },
+        "youngPincock": { "texture": "YoungPincock" }
+    },
+    "root":
+    {
+        "shape": "teapot",
+        "translate": [0.0, 0.0, -0.75],
+        "rotate": [0.0, 0.0, 0.0],
+        "scale": [1, 1, 1],
+        "material": "youngPincock",
+        "behavior": "return makeTrs([0.0, Math.sin(time * 2) / 10, -0.75], [0.0, time * 0.2, 0.0], [0.125, 0.125, 0.125]);",
+        "children":
+        [
+            {
+                "shape": "teapot",
+                "translate": [4.5, 0.0, 0.0],
+                "scale": [0.025, 0.025, 0.025],
+                "material": "red",
+                "behavior":
+                    "return makeTrs([1.5 * Math.cos(time), 0, 1.5 * Math.sin(time)], [0, Math.PI * time, 0], [0.025, 0.025, 0.025]);"
+            },
+            {
+                "shape": "sphere",
+                "translate": [-4, 0.0, 0.0],
+                "material": "coulter",
+                "behavior":
+                    "return makeTrs([1 - 5 * Math.cos(time + 1), 0, -5 * Math.sin(time + 1)], [0, Math.PI * time, 0], [1.0, 1.0, 1.0]);"
+            },
+            {
+                "shape": "cube",
+                "translate": [-6.5, 0.0, 0.0],
+                "material": "pincock",
+                "behavior":
+                    "return makeTrs([1 - 7.5 * Math.cos(time + 2), 0, -7.5 * Math.sin(time + 2)], [0, Math.PI * time / 1.5, 0], [1.0, 1.0, 1.0]);"
+            },
+            {
+                "shape": "cube",
+                "translate": [9, 0.0, 0.0],
+                "material": "fantl",
+                "behavior":
+                    "return makeTrs([1 - 10 * Math.cos(time / 10 + 4.7), 0, -5 * Math.cos(Math.sin(time / 10 + 3))], [0, Math.PI * time / 2, 0], [Math.sin(time) * 10, Math.abs(Math.cos(time)) * 10, 1.0]);"
+            },
+            {
+                "shape": "cube",
+                "translate": [13.5, 0.0, 0.0],
+                "material": "papenhausen",
+                "behavior":
+                    "return makeTrs([5 - Math.sin(time / 10), Math.sin(Math.cos(time / 10)), 0], [0, Math.PI * time / 2.5, 0], [1.0, 1.0, 1.0]);"
+            },
+            {
+                "shape": "cube",
+                "translate": [20.0, 0.0, 0.0],
+                "scale": [3.0, 3.0, 3.0],
+                "material": "mirror"
+            }
+        ]
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "models" :
+    [
+        "data/teapot.json",
+        "data/cube.json"
+    ],
+    "textures":
+    [
+        "data/RichardCoulter.png",
+        "data/JeremyFantl.png",
+        "data/VaughnPapenhausen.png",
+        "data/RobertLaurent.png",
+        "data/ChrisPincock.png",
+        "data/YoungPincock.png"
+    ]
+}
